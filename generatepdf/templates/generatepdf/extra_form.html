@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Generate Utility Statement PDF</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: #f0f4f8;
+            margin: 0;
+            padding: 24px;
+            color: #1a1a1a;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            padding: 32px;
+        }
+        h1 {
+            margin: 0 0 8px 0;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e5f8a;
+        }
+        .subtitle {
+            margin: 0 0 24px 0;
+            font-size: 0.9rem;
+            color: #555;
+        }
+        .form-section {
+            margin-bottom: 24px;
+        }
+        .form-section-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #1e5f8a;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #e0e6ec;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        @media (max-width: 600px) {
+            .form-grid { grid-template-columns: 1fr; }
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .form-group.full-width { grid-column: 1 / -1; }
+        label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #333;
+        }
+        .form-input {
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #1e5f8a;
+            box-shadow: 0 0 0 2px rgba(30, 95, 138, 0.2);
+        }
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #1e5f8a;
+            color: #fff;
+        }
+        .btn:hover { background: #174a6d; }
+        .form-actions { margin-top: 28px; padding-top: 24px; border-top: 1px solid #e0e6ec; }
+        .errorlist { list-style: none; margin: 0; padding: 0; font-size: 0.85rem; color: #c00; }
+        .errorlist li { margin-top: 4px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Generate Utility Statement PDF</h1>
+        <p class="subtitle">Fill in the details and click Generate PDF to download the statement (WeasyPrint).</p>
+
+        {% if messages %}
+        <ul class="messages" style="list-style:none; padding:0; margin:0 0 20px 0;">
+            {% for message in messages %}
+            <li style="padding:12px; border-radius:8px; background:{% if message.tags == 'error' %}#fee; color:#c00;{% else %}#efe; color:#060;{% endif %}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
+        <form method="post" action="">
+            {% csrf_token %}
+
+            <div class="form-section">
+                <div class="form-section-title">Customer &amp; address</div>
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label for="id_customer_name">{{ form.customer_name.label }}</label>
+                        {{ form.customer_name }}
+                    </div>
+                    <div class="form-group">
+                        <label for="id_address_line1">{{ form.address_line1.label }}</label>
+                        {{ form.address_line1 }}
+                    </div>
+                    <div class="form-group">
+                        <label for="id_address_line2">{{ form.address_line2.label }}</label>
+                        {{ form.address_line2 }}
+                    </div>
+                    <div class="form-group">
+                        <label for="id_town">{{ form.town.label }}</label>
+                        {{ form.town }}
+                    </div>
+                    <div class="form-group">
+                        <label for="id_postcode">{{ form.postcode.label }}</label>
+                        {{ form.postcode }}
+                    </div>
+                    <div class="form-group">
+                        <label for="id_customer_reference">{{ form.customer_reference.label }}</label>
+                        {{ form.customer_reference }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="form-section-title">Statement &amp; amounts</div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="id_statement_date">{{ form.statement_date.label }}</label>
+                        {{ form.statement_date }}
+                    </div>
+                    <div class="form-group">
+                        <label for="id_water_bill">{{ form.water_bill.label }}</label>
+                        {{ form.water_bill }}
+                    </div>
+                    <div class="form-group">
+                        <label for="id_electric_bill">{{ form.electric_bill.label }}</label>
+                        {{ form.electric_bill }}
+                    </div>
+                    <div class="form-group">
+                        <label for="id_cold_water_bill">{{ form.cold_water_bill.label }}</label>
+                        {{ form.cold_water_bill }}
+                    </div>
+                    <div class="form-group">
+                        <label for="id_hot_water_bill">{{ form.hot_water_bill.label }}</label>
+                        {{ form.hot_water_bill }}
+                    </div>
+                    <div class="form-group">
+                        <label for="id_heating_bill">{{ form.heating_bill.label }}</label>
+                        {{ form.heating_bill }}
+                    </div>
+                    <div class="form-group">
+                        <label for="id_balance">{{ form.balance.label }}</label>
+                        {{ form.balance }}
+                    </div>
+                    <div class="form-group">
+                        <label for="id_total_owe">{{ form.total_owe.label }}</label>
+                        {{ form.total_owe }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn">Generate PDF</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

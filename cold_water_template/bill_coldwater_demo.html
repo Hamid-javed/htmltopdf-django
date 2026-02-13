@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Your Cold Water Bill</title>
+    <style>
+        @page {
+            size: A4;
+            margin-left: 10mm;
+            margin-right: 10mm;
+
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 11pt;
+            color: #000;
+            margin: 0;
+            padding: 0;
+        }
+
+        .page {
+            max-width: 210mm;
+            margin: 0 auto;
+
+            padding: 0 15px;
+        }
+
+        /* ========== HEADER ========== */
+        .header {
+            position: relative;
+            margin-bottom: 10 px;
+        }
+
+        .vat-number {
+            position: absolute;
+            top: 10px;
+            right: 0;
+            font-size: 9pt;
+            color: #333;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            width: 100%;
+        }
+
+        .header-left,
+        .header-right {
+            flex: 1;
+        }
+
+        .logo-vivid {
+            width: 240px;
+            height: 100px;
+            margin: 0 0 10px 0;
+            display: block;
+        }
+
+        .logo-sentinel {
+            font-size: 24pt;
+            font-weight: bold;
+            color: #1e5f8a;
+            margin: 0 0 10px 0;
+        }
+
+        .address-box,
+        .contact-box {
+            width: 50%;
+            background: #fff;
+            border: 3px solid #423f8d;
+            border-radius: 20px;
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            font-size: 10pt;
+            line-height: 1.5;
+        }
+
+        .contact-box {
+            height: 100%;
+        }
+
+        .company-address,
+        .sentinel-address {
+            font-size: 9pt;
+            color: #555;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        /* ========== BILL BANNER ========== */
+        .bill-banner {
+            margin-bottom: 25px;
+        }
+
+        .bill-title {
+            font-size: 30pt;
+            font-weight: bold;
+            color: #2b7eb4;
+            margin: 20px 0 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .water-icon {
+            flex-shrink: 0;
+        }
+
+        .banner-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            font-size: 10pt;
+        }
+
+        .banner-left {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .banner-left p {
+            margin: 2px 0;
+        }
+
+        .banner-left-label {
+            font-weight: bold;
+        }
+
+        .customer-ref {
+            font-size: 12pt;
+            font-weight: bold;
+            color: #1e5f8a;
+        }
+
+        /* ========== TWO COLUMN LAYOUT ========== */
+        .main-content {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .column-left {
+            flex: 0 0 45%;
+        }
+
+        .column-right {
+            flex: 1;
+        }
+
+        /* ========== TEAL BLOCKS (Left Column) ========== */
+        .teal-block {
+            background: #0095c8;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .block-what-owe {
+            position: relative;
+        }
+
+        .block-what-owe h3,
+        .block-usage h3 {
+            margin: 0 0 8px 0;
+            font-size: 12pt;
+            font-weight: bold;
+        }
+
+        .payment-due {
+            margin: 5px 0;
+            font-size: 11pt;
+        }
+
+        .payment-note {
+            margin: 5px 0;
+            font-size: 9pt;
+            opacity: 0.95;
+        }
+
+        .amount-circle {
+            position: absolute;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #d8ffff;
+            color: #1e5f8a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14pt;
+            font-weight: bold;
+        }
+
+        .usage-amount {
+            font-size: 22pt;
+            font-weight: bold;
+            margin: 6px 0 4px;
+        }
+
+        .usage-number {
+            font-size: 26pt;
+        }
+
+        .usage-unit-main {
+            font-size: 11pt;
+            font-weight: normal;
+            margin-left: 4px;
+        }
+
+        .usage-unit-sup {
+            font-size: 11pt;
+            font-weight: normal;
+            margin-left: 4px;
+        }
+
+        .usage-inner {
+            min-height: 370px;
+            margin-top: 6px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: #d8ffff;
+            color: #000;
+        }
+
+        .usage-details {
+            font-size: 12pt;
+        }
+
+        .usage-details p {
+            margin: 3px 0;
+        }
+
+        .usage-total {
+            font-size: 12pt;
+            font-weight: bold;
+            margin-top: 8px !important;
+        }
+
+        /* ========== HOW TO PAY HEADER (Dark Blue) ========== */
+        .how-to-pay-header {
+            background: #423f8d;
+            color: #fff;
+            font-size: 16pt;
+            font-weight: bold;
+            text-align: center;
+            padding: 25px 20px;
+            border-radius: 10px;
+        }
+
+        /* ========== RIGHT COLUMN SECTIONS ========== */
+        .payment-details-section {
+            border: 1px solid #52509c;
+            padding: 18px 20px;
+            border-top: none;
+            border-radius: 0px 0px 10px 10px;
+        }
+
+        .meter-reading-section,
+        .guarantee-section {
+            background: #fff;
+            padding: 18px 20px;
+        }
+
+        .payment-details-section h4,
+        .meter-reading-section h4,
+        .guarantee-section h4 {
+            margin: 0 0 12px 0;
+            font-size: 12pt;
+            color: #000;
+        }
+
+        .payment-details-section p,
+        .guarantee-section p {
+            margin: 2px 0;
+            font-size: 10pt;
+            line-height: 1.3;
+        }
+
+        .payment-details-section a {
+            color: #1e5f8a;
+            text-decoration: underline;
+        }
+
+        .ref-reminder {
+            font-style: italic;
+            color: #555;
+        }
+
+        .meter-rows {
+            /* margin-top: 8px; */
+            border-bottom: 2px solid #252525;
+        }
+
+        .meter-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 4px 0;
+            font-size: 11pt;
+        }
+
+        .meter-separator {
+            border-bottom: 2px solid #252525;
+        }
+
+
+
+        .meter-label {
+            font-weight: bold;
+        }
+
+        .meter-date {
+            font-size: 10pt;
+        }
+
+        .meter-value {
+            font-style: italic;
+        }
+
+        .small {
+            font-size: 9pt;
+            line-height: 1.5;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 9pt;
+            color: #777;
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <!-- HEADER -->
+        <header class="header">
+            <span class="vat-number">VAT No: {{ vat_number }}</span>
+            <div>
+                <div class="" style="display: flex; gap: 70px;  align-items: center;">
+                    <img src="{{ vivid_logo_url }}" alt="VIVID Homes logo" class="logo-vivid">
+                    <p class="company-address">Peninsular House, Wharf Road, <br> Landport, Portsmouth, Hampshire PO2
+                        8HB</p>
+                </div>
+                <div class="header-content">
+                    <div class="address-box">
+                        <strong>{{ customer_name }}</strong><br>
+                        {% if address_line1 %}{{ address_line1 }}<br>{% endif %}
+                        {% if address_line2 %}{{ address_line2 }}<br>{% endif %}
+                        {% if address_line3 %}{{ address_line3 }}<br>{% endif %}
+                        {% if town %}{{ town }}{% if postcode %}, {{ postcode }}{% endif %}<br>{% endif %}
+                        {% if postcode and not town %}{{ postcode }}<br>{% endif %}
+                        Vivid Homes
+                    </div>
+
+                    <div class="contact-box">
+                        <strong>Need to talk to us?</strong><br>
+                        Call 0800 652 0898 (freephone)<br>
+                        Mon – Fri 8.30am – 5pm (4.30pm Fridays)
+                    </div>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- BILL TITLE BANNER -->
+        <section class="bill-banner">
+            <h1 class="bill-title">
+                <svg class="water-icon" viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                </svg>
+                Your Cold Water Bill
+            </h1>
+            <div class="banner-left">
+                <div style="display: flex; gap: 3px;">
+                    <p><span class="banner-left-label">Bill Date:</span> {{ issue_date }}</p>
+                    <p><span class="banner-left-label">Bill Period:</span> {{ period_start }} – {{ period_end }}</p>
+                </div>
+                <div class="banner-right">
+                    <p class="customer-ref">Customer Reference: {{ customer_reference }}</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TWO COLUMN MAIN CONTENT -->
+        <div class="main-content">
+            <div class="column-left">
+                <div class="teal-block block-what-owe">
+                    <h3>What you owe:</h3>
+                    <p class="payment-due">your payment is:</p>
+                    <p class="payment-note">to be paid within {{ payment_days }} days</p>
+                    <div class="amount-circle">{{ total_due }}</div>
+                </div>
+                <div class="teal-block block-usage">
+                    <h3>How much water you used:</h3>
+                    <p class="usage-amount">
+                        <span class="usage-number">{{ usage_m3 }}</span>
+                        <span class="usage-unit-main">thousand litres</span>
+                        <span class="usage-unit-sup">(m³)</span>
+                    </p>
+                    <div class="usage-inner">
+                        <div class="usage-details">
+                            <p>{{ period_start }} × {{ period_end }} per m³</p>
+                            <p>Your water charge is included.</p>
+                            <p>{{ days_in_period }} days × {{ rate_per_unit }} per m³ = {{ usage_calc_amount }}</p>
+                            <p class="usage-total">{{ usage_total }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="column-right">
+                <div class="how-to-pay-header">How to pay</div>
+                <div class="payment-details-section">
+                    <h4>Payment Details</h4>
+                    <p><strong>To pay via bank transfer:</strong><br>
+                        Sort Code 52-41-07 | Account Number 40614018</p>
+                    <p><strong>To pay by phone:</strong><br>
+                        Call 0800 652 0898 (freephone) | Mon – Fri 8.30am – 5pm (4.30pm Fridays)</p>
+                    <p><strong>To pay online:</strong><br>
+                        <a href="https://www.vividhomes.co.uk">www.vividhomes.co.uk</a>
+                    </p>
+                    <p><strong>To set up a standing order:</strong><br>
+                        Sort Code 52-41-07 | Account Number 40614026</p>
+                    <p class="ref-reminder">Please make sure you use your customer reference number shown above.</p>
+                    <p><strong>Need to talk to us?</strong> Call 0800 652 0898 | Mon – Fri 8.30am – 5pm</p>
+                </div>
+                <div class="meter-reading-section">
+                    <h4>Meter Reading</h4>
+                    <div class="meter-rows">
+                        {% if meter_readings %}
+                        <!-- Current meter reading -->
+                        <div class="meter-row">
+                            <span class="meter-date">{{ meter_readings.0.date }}</span>
+                            <span class="meter-value"><em>{{ meter_readings.0.value }} m³</em></span>
+                        </div>
+
+                        {% if meter_readings|length > 1 %}
+                        <!-- Divider line -->
+                        <div class="meter-row meter-separator"></div>
+
+                        <!-- Label for last reading -->
+                        <div class="meter-row meter-label-row">
+                            <span class="meter-label">Last Meter Reading</span>
+                        </div>
+
+                        <!-- Previous meter reading -->
+                        <div class="meter-row">
+                            <span class="meter-date">{{ meter_readings.1.date }}</span>
+                            <span class="meter-value"><em>{{ meter_readings.1.value }} m³</em></span>
+                        </div>
+                        {% endif %}
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="guarantee-section">
+                    <h4>DIRECT Debit Your Guarantee</h4>
+                    <p class="small">The Direct Debit Guarantee protects customers from payments taken in error. In the
+                        case of any incorrect or fraudulent payments, the payer is entitled to a full and immediate
+                        refund from their bank.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <!-- <footer>
+            <p>Meter reading and bill production by Energi Vue Ltd on behalf of VIVID Homes.</p>
+        </footer> -->
+    </div>
+</body>
+
+</html>
